@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------------------- #
 #                                                                              #
 # 	Module:       main.py                                                      #
-# 	Author:       Sophia Huang, Bianca Bender-Joslin, Abbi Kotikovsk           #
-# 	Created:      5/31/2026, 8:49:23 AM                                         #
-# 	Description:  V5 project to transport an object and park                   #
+# 	Author:       Sophia Huang                                                 #
+# 	Created:      5/31/2026, 8:49:23 AM                                        #
+# 	Description:  V5 project                                                   #
 #                                                                              #
 # ---------------------------------------------------------------------------- #
 
@@ -119,7 +119,7 @@ def driveStriaght(distance, setpoint, motorVelocity):
     leftMotor.set_stopping(COAST) # This mode will help reduce 'lurch'.
     rightMotor.set_stopping(COAST)
 
-    kP = 0.19   # Proportional constant for driving straight
+    kP = 0.20   # Proportional constant for driving straight
                 # Used to calculate the velocity correction term
                 # If too small the correction will occur too slowly
                 # If too large the system will over-correct
@@ -308,19 +308,19 @@ def main():
     inertialCalibration()   # Calibrate the inertial sensor
     #testInertial()          # Test the inertial heading and rotation values
 
-    driveStriaght(88, 0, 80)  # Move straight towards the post
-    liftArm(40, 60)             # Move liftArm up to pick up the object
-    driveStriaght(8, 0, -60) # Move backwards towards turning area
+    driveStriaght(87, 0, 80)    # Move straight towards the post
+    liftArm(50, 60)             # Move liftArm up to pick up the object
+    driveStriaght(4.5, 0, -50)  # Move backwards towards turning area
     pointTurn(90)               # Turn 90 degrees
     driveStriaght(68, 0, 60)    # Move straight towards box
     pointTurn(45)               # Turn towards box
-    driveStriaght(10, 0, 70)    # Move straight to box
-    liftArm(40, -60)            # Move liftArm down to drop object
-    wait(.25, SECONDS)         # Wait 0.25 seconds
-    liftArm(40, 110)            # Move liftArm up for a 90 degree angle
-    driveStriaght(1.5, 0, -80)    # Move back from box
+    driveStriaght(5, 0, 70)     # Move straight to box
+    liftArm(60, -60)            # Move liftArm down to drop object
+    wait(.25, SECONDS)          # Wait 0.25 seconds
+    liftArm(60, 110)            # Move liftArm up for a 90 degree angle
+    driveStriaght(1.5, 0, -80)  # Move back from box
     pointTurn(135)              # Turn to move backwards
-    driveStriaght(7.5, 0, -80)    # Move backwards to start parking
+    driveStriaght(8.5, 0, -80)    # Move backwards to start parking
     pointTurn(90)               # Turn bot to parking posiition
     driveStriaght(32, 0, -80)   # Move to park
 
