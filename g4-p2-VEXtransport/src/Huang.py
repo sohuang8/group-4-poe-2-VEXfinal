@@ -232,7 +232,7 @@ def pointTurn(setPoint):
         kD = 0.045
 
     # Define max turning velocity and previous variables
-    maxVelocity = 50    # Units: %
+    maxVelocity = 45    # Units: %
     previousError = 0.0 # Error from the previous run of the while loop
 
     while(True):
@@ -308,21 +308,21 @@ def main():
     inertialCalibration()   # Calibrate the inertial sensor
     #testInertial()          # Test the inertial heading and rotation values
 
-    driveStriaght(87, 0, 80)    # Move straight towards the post
+    driveStriaght(86.5, 0, 80)  # Move straight towards the post
     liftArm(50, 60)             # Move liftArm up to pick up the object
-    driveStriaght(4.5, 0, -50)  # Move backwards towards turning area
+    driveStriaght(6.5, 0, -45)  # Move backwards towards turning area
     pointTurn(90)               # Turn 90 degrees
-    driveStriaght(68, 0, 60)    # Move straight towards box
+    driveStriaght(68, 0, 55)    # Move straight towards box
     pointTurn(45)               # Turn towards box
-    driveStriaght(5, 0, 70)     # Move straight to box
+    driveStriaght(4.5, 0, 70)   # Move straight to box
     liftArm(60, -60)            # Move liftArm down to drop object
     wait(.25, SECONDS)          # Wait 0.25 seconds
     liftArm(60, 110)            # Move liftArm up for a 90 degree angle
     driveStriaght(1.5, 0, -80)  # Move back from box
     pointTurn(135)              # Turn to move backwards
-    driveStriaght(8.5, 0, -80)    # Move backwards to start parking
+    driveStriaght(7.5, 0, -80)  # Move backwards to start parking
     pointTurn(90)               # Turn bot to parking posiition
-    driveStriaght(32, 0, -80)   # Move to park
+    driveStriaght(26, 0, -80)   # Move to park
 
 # --------------------------------------------------------------
 
